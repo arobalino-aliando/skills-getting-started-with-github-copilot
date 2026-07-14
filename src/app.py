@@ -67,6 +67,7 @@ def signup_for_activity(activity_name: str, email: str):
         activity["participants"].append(email)
     else:
         raise HTTPException(status_code=400, detail="Already registered for this activity")
+    
     # Add student
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
